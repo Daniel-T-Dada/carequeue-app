@@ -44,14 +44,18 @@ const RootLayout = () => {
     }
 
     if (user.role === 'patient' && rootGroup !== '(patient)') {
-      router.replace('/(patient)');
+      router.replace('/(patient)/(tabs)');
     }
   }, [user, isHydrating, segments, router]);
 
-  if (isHydrating) {
-    return (
-      <SafeAreaProvider>
-        <View style={styles.splashContainer}>
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <Slot />
+      <Toast />
+
+      {isHydrating && (
+        <View style={styles.splashOverlay}>
           <View style={styles.splashBadge}>
             <Ionicons name="pulse" size={32} color={COLORS.primary} />
           </View>
@@ -62,15 +66,7 @@ const RootLayout = () => {
             style={styles.spinner}
           />
         </View>
-      </SafeAreaProvider>
-    );
-  }
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar style="dark" />
-      <Slot />
-      <Toast />
+      )}
     </SafeAreaProvider>
   );
 };
@@ -78,11 +74,16 @@ const RootLayout = () => {
 export default RootLayout;
 
 const styles = StyleSheet.create({
-  splashContainer: {
-    flex: 1,
+  splashOverlay: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     backgroundColor: COLORS.background,
     alignItems: 'center',
     justifyContent: 'center',
+    zIndex: 999,
   },
   splashBadge: {
     width: 64,
