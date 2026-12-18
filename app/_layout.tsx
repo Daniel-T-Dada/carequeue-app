@@ -44,7 +44,7 @@ const RootLayout = () => {
     }
 
     if (user.role === 'patient' && rootGroup !== '(patient)') {
-      router.replace('/(patient)');
+      router.replace('/(patient)/(tabs)');
     }
   }, [user, isHydrating, segments, router]);
 

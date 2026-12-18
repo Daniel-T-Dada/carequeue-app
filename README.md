@@ -2,6 +2,20 @@
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
+## Build an Android APK with EAS
+
+The `preview` EAS build profile creates an APK for direct installation on an Android device.
+
+1. From the project root, run `npx eas-cli@latest init` and sign in to create or link the EAS project.
+2. Set `EXPO_PUBLIC_API_URL` in the EAS project's **preview** environment to the public HTTPS URL of the backend API. This value is embedded in the app, so it must not contain secrets. A localhost URL will not work on a physical phone.
+3. Run:
+
+   ```bash
+   npx eas-cli@latest build --platform android --profile preview
+   ```
+
+The Android application ID is `com.carequeue.app`. Choose a unique ID before publishing to an app store; changing it later makes Android treat the app as a different app.
+
 ## Get started
 
 1. Install dependencies

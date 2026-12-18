@@ -137,7 +137,7 @@ const HospitalDetailsScreen = () => {
                     onPress={() =>
                         router.canGoBack()
                             ? router.back()
-                            : router.replace('/(patient)/(tabs)/index')
+                            : router.replace('/(patient)/(tabs)')
                     }
                     hitSlop={12}
                     style={styles.iconBtn}

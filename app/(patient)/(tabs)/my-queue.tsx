@@ -132,7 +132,7 @@ const MyQueueScreen = () => {
                     />
                 ) : (
                             <EmptyQueueState
-                                onBrowseHospitals={() => router.push('/(patient)/(tabs)/index')}
+                                onBrowseHospitals={() => router.push('/(patient)/(tabs)')}
                             />
                 )}
 
