@@ -70,12 +70,6 @@ const PatientTabsLayout = () => {
                     ),
                 }}
             />
-            <Tabs.Screen
-                name="hospital/[id]"
-                options={{
-                    href: null,
-                }}
-            />
         </Tabs>
     );
 };

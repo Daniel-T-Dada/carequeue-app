@@ -1,28 +1,30 @@
 {
   "expo": {
-    "name": "careQueue-app",
+    "name": "CareQueue",
     "slug": "careQueue-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/careQueue/icon.png",
     "scheme": "carequeueapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/careQueue/icon.png"
     },
     "android": {
+      "package": "com.carequeue.app",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#1DA1F2",
+        "foregroundImage": "./assets/careQueue/adaptive-icon.png",
+        "backgroundImage": "./assets/careQueue/android-icon-background.png",
+        "monochromeImage": "./assets/careQueue/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "bundler": "metro",
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/careQueue/favicon.png"
     },
     
     "plugins": [
@@ -30,8 +32,8 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
+          "backgroundColor": "#1DA1F2",
+          "image": "./assets/careQueue/splash-icon.png",
           "imageWidth": 76
         }
       ],
@@ -40,6 +42,17 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "f1b3ec75-d3af-43a5-a4c2-b4c2e812f611"
+      }
+    },
+    "owner": "doubledcode"
   }
 }
