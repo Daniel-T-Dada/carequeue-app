@@ -1,28 +1,3 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-    ActivityIndicator,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { COLORS, RADIUS, SPACING } from '@/constants/theme';
-import { useAuthStore } from '@/store/useAuthStore';
-import { useHospitalStore } from '@/store/useHospitalStore';
-
-const MIN_TIME = 5;
-const MAX_TIME = 60;
-const STEP = 5;
-const SAVE_DELAY_MS = 500;
-
-export default function SettingsScreen() {
-  const user = useAuthStore((s) => s.user);
-  const signOut = useAuthStore((s) => s.signOut);
 
 import { useCallback, useEffect, useState } from 'react';
 import {
