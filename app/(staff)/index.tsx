@@ -1,6 +1,4 @@
 
-
-
 import { useCallback, useEffect, useState } from 'react';
 import {
     ActivityIndicator,
@@ -123,6 +121,7 @@ const StaffFrontDeskScreen = () => {
                         <Ionicons name="add" size={16} color={COLORS.white} />
                         <Text style={styles.walkInBtnText}>Walk-In</Text>
                     </Pressable>
+                 
                 </View>
 
                 {isLoading && staffQueue.length === 0 ? (

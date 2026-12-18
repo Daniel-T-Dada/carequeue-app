@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import * as SecureStore from 'expo-secure-store';
+import { storage } from '@/utils/storage';
 import { api, TOKEN_STORAGE_KEY, extractErrorMessage } from '@/services/api';
 import { User, UserRole, MedicalInfo } from '@/types';
 import { useToastStore } from '@/store/useToastStore';
@@ -33,7 +33,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
     hydrateAuth: async () => {
         try {
-            const savedToken = await SecureStore.getItemAsync(TOKEN_STORAGE_KEY);
+            const savedToken = await storage.getItem(TOKEN_STORAGE_KEY);
             if (!savedToken) {
                 set({ user: null, token: null, isHydrating: false });
                 return;
@@ -46,7 +46,7 @@ export const useAuthStore = create<AuthState>((set) => ({
                 isHydrating: false,
             });
         } catch {
-            await SecureStore.deleteItemAsync(TOKEN_STORAGE_KEY);
+            await storage.deleteItem(TOKEN_STORAGE_KEY);
             set({ user: null, token: null, isHydrating: false });
         }
     },
@@ -56,7 +56,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         try {
             const res = await api.post('/auth/signin', { email, password });
             const { token, user } = res.data.data;
-            await SecureStore.setItemAsync(TOKEN_STORAGE_KEY, token);
+            await storage.setItem(TOKEN_STORAGE_KEY, token);
             set({ token, user, isSubmitting: false });
             useToastStore.getState().showToast(`Welcome back, ${user.fullName.split(' ')[0]}!`, 'success');
             return true;
@@ -72,7 +72,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         try {
             const res = await api.post('/auth/signup', payload);
             const { token, user } = res.data.data;
-            await SecureStore.setItemAsync(TOKEN_STORAGE_KEY, token);
+            await storage.setItem(TOKEN_STORAGE_KEY, token);
             set({ token, user, isSubmitting: false });
             useToastStore.getState().showToast('Account created successfully!', 'success');
             return true;
@@ -112,7 +112,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     },
 
     signOut: async () => {
-        await SecureStore.deleteItemAsync(TOKEN_STORAGE_KEY);
+        await storage.deleteItem(TOKEN_STORAGE_KEY);
         set({ user: null, token: null });
         useToastStore.getState().showToast('Signed out.', 'info');
     },

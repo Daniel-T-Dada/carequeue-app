@@ -8,7 +8,7 @@
     "scheme": "carequeueapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/careQueue/icon.png"
     },
     "android": {
       "package": "com.carequeue.app",
@@ -22,9 +22,11 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
+      "bundler": "metro",
+      "output": "single",
       "favicon": "./assets/careQueue/favicon.png"
     },
+    
     "plugins": [
       "expo-router",
       [
