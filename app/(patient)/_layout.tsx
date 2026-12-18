@@ -1,9 +1,6 @@
 
 
 
-
-
-import React from 'react';
 import { Stack } from 'expo-router';
 import { COLORS } from '@/constants/theme';
 
