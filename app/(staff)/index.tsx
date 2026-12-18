@@ -1,29 +1,3 @@
-import { useEffect, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-
-import { COLORS, RADIUS, SPACING } from "@/constants/theme";
-import { useAuthStore } from "@/store/useAuthStore";
-import { useHospitalStore } from "@/store/useHospitalStore";
-import { useQueueStore } from "@/store/useQueueStore";
-import { useToastStore } from "@/store/useToastStore";
-
-//Waiting-time formatter
-const getWaitingTime = (createdAt: string) => {
-  const minutes = Math.max(
-    0,
-    Math.floor((Date.now() - new Date(createdAt).getTime()) / 60000),
-  );
 
 import { useCallback, useEffect, useState } from 'react';
 import {
