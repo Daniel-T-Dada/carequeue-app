@@ -1,7 +1,8 @@
 
 
 
-import React from 'react';
+
+
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -67,6 +68,12 @@ const PatientTabsLayout = () => {
                             color={focused ? COLORS.primary : COLORS.textSecondary}
                         />
                     ),
+                }}
+            />
+            <Tabs.Screen
+                name="hospital/[id]"
+                options={{
+                    href: null,
                 }}
             />
         </Tabs>
