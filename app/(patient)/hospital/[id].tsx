@@ -1,5 +1,44 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+    ActivityIndicator,
+    KeyboardAvoidingView,
+    Linking,
+    Modal,
+    Platform,
+    Pressable,
+    ScrollView,
+    Share,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from 'react-native';
+import { Image } from 'expo-image';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { COLORS, RADIUS, SPACING } from '@/constants/theme';
+import { Toast } from '@/components/Toast';
+import { getSocket, joinHospitalRoom, leaveHospitalRoom } from '@/services/socket';
+import { useHospitalStore } from '@/store/useHospitalStore';
+import { useQueueStore } from '@/store/useQueueStore';
+import { useToastStore } from '@/store/useToastStore';
+import { CongestionLevel, DepartmentQueueSummary, HospitalDetail, QueueUrgency } from '@/types';
 
+const ICONS = {
+    back: require('../../../assets/icons/hospital-details/back.svg'),
+    share: require('../../../assets/icons/hospital-details/share.svg'),
+    mapPin: require('../../../assets/icons/hospital-details/map-pin.svg'),
+    close: require('../../../assets/icons/hospital-details/close.svg'),
+    chevronDown: require('../../../assets/icons/hospital-details/chevron-down.svg'),
+    ticket: require('../../../assets/icons/hospital-details/ticket.svg'),
+};
 
+/** Dot colour for each congestion level (matches the Figma wait-time statuses). */
+const CONGESTION_COLOR: Record<CongestionLevel, string> = {
+    low: COLORS.lowWaitText,
+    moderate: COLORS.moderateText,
+    busy: COLORS.busyText,
+};
 
 import React, { useEffect, useState } from 'react';
 import {

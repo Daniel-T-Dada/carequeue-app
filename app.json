@@ -25,6 +25,7 @@
       "output": "server",
       "favicon": "./assets/careQueue/favicon.png"
     },
+    
     "plugins": [
       "expo-router",
       [
